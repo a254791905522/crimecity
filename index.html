@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime City Gangster Life – Shoot, Drive, Survive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-red: #e63946;
+            --gold: #f4a261;
+            --dark-bg: #0d0d0d;
+            --concrete: #1a1a1a;
+            --street: #2d2d2d;
+            --smoke: rgba(255,255,255,0.06);
+        }
+
+        body {
+            font-family: 'Oswald', sans-serif;
+            background: var(--dark-bg);
+            min-height: 100vh;
+            color: #e0e0e0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .city-bg {
+            position: fixed;
+            inset: 0;
+            background: 
+                linear-gradient(180deg, transparent 0%, var(--dark-bg) 40%),
+                repeating-linear-gradient(90deg, transparent 0px, var(--smoke) 1px, transparent 2px),
+                linear-gradient(135deg, #0d0d0d 0%, #1a0a0a 50%, #0d0d0d 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-line {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--neon-red), var(--gold), var(--neon-red), transparent);
+            opacity: 0.7;
+            box-shadow: 0 0 20px var(--neon-red);
+            z-index: 0;
+        }
+
+        .wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 32px 24px 48px;
+        }
+
+        .card {
+            background: linear-gradient(160deg, var(--concrete) 0%, var(--street) 100%);
+            border: 2px solid rgba(230, 57, 70, 0.35);
+            border-radius: 4px;
+            box-shadow: 0 0 40px rgba(230, 57, 70, 0.08), inset 0 1px 0 rgba(255,255,255,0.04);
+            padding: 40px 36px;
+            margin-bottom: 28px;
+        }
+
+        .hero {
+            text-align: center;
+            padding-bottom: 28px;
+            border-bottom: 1px solid rgba(244, 162, 97, 0.2);
+        }
+
+        .tagline {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.35em;
+            color: var(--gold);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.2rem, 6vw, 3.2rem);
+            color: #fff;
+            letter-spacing: 0.08em;
+            line-height: 1.1;
+            margin-bottom: 8px;
+            text-shadow: 0 0 30px rgba(230, 57, 70, 0.3);
+        }
+
+        h1 span {
+            color: var(--neon-red);
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-top: 12px;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 24px 0 28px;
+        }
+
+        .badge {
+            background: rgba(230, 57, 70, 0.15);
+            border: 1px solid rgba(230, 57, 70, 0.4);
+            color: #f0a0a0;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .intro {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #b8b8b8;
+            margin-bottom: 26px;
+        }
+
+        .intro strong {
+            color: #e0e0e0;
+        }
+
+        .features h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+        }
+
+        .features ul {
+            list-style: none;
+        }
+
+        .features li {
+            position: relative;
+            padding: 12px 0 12px 36px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #b8b8b8;
+        }
+
+        .features li:last-child { border-bottom: none; }
+
+        .features li::before {
+            position: absolute;
+            left: 0;
+            color: var(--neon-red);
+            font-weight: 700;
+        }
+
+        .features li:nth-child(1)::before { content: "▸"; }
+        .features li:nth-child(2)::before { content: "▸"; }
+        .features li:nth-child(3)::before { content: "▸"; }
+        .features li:nth-child(4)::before { content: "▸"; }
+        .features li:nth-child(5)::before { content: "▸"; }
+        .features li:nth-child(6)::before { content: "▸"; }
+
+        .features strong {
+            color: #e0e0e0;
+        }
+
+        .cta {
+            text-align: center;
+            margin-top: 32px;
+        }
+
+        .app-store-btn {
+            display: inline-block;
+            background: linear-gradient(180deg, var(--neon-red) 0%, #c1121f 100%);
+            color: #fff;
+            padding: 16px 40px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.35rem;
+            letter-spacing: 0.2em;
+            text-decoration: none;
+            text-transform: uppercase;
+            border: 2px solid rgba(255,255,255,0.2);
+            box-shadow: 0 4px 24px rgba(230, 57, 70, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .app-store-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(230, 57, 70, 0.5);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .footer a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            color: var(--neon-red);
+        }
+
+        @media (max-width: 600px) {
+            .card { padding: 28px 20px; }
+            .tagline { font-size: 1.1rem; letter-spacing: 0.2em; }
+            .subtitle { font-size: 1rem; letter-spacing: 0.1em; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="city-bg"></div>
+    <div class="glow-line"></div>
+
+    <div class="wrapper">
+        <div class="card">
+            <div class="hero">
+                <p class="tagline">Gangster Crime City</p>
+                <h1>Crime City <span>Gangster Life</span></h1>
+                <p class="subtitle">Shoot · Drive · Survive</p>
+            </div>
+
+            <div class="badges">
+                <span class="badge">Free</span>
+                <span class="badge">iPhone & iPad</span>
+                <span class="badge">Roleplaying</span>
+                <span class="badge">Ages 4+</span>
+            </div>
+
+            <div class="intro">
+                <p>Enter the gritty world of <strong>Gangster Crime City</strong>. Build your empire, crush your enemies—where loyalty, power, and revenge rule. <strong>Crime City Gangster Life</strong> is the ultimate gangster simulation: step into the shadows of Crime City, where loyalty is a luxury and survival is the only goal.</p>
+                <p>Play as a gangster who pulls a bank heist, gets busted, then breaks out of jail to rise again. The city is full of thrill and missions: bank robbery, shootouts, jail life, and non-stop action. Complete missions, rule the streets, and lead your crew.</p>
+            </div>
+
+            <div class="features">
+                <h3>What's In The Game</h3>
+                <ul>
+                    <li><strong>New challenge every level</strong> — No two runs feel the same.</li>
+                    <li><strong>Challenging missions</strong> — Bank jobs, chases, and jail breaks.</li>
+                    <li><strong>Gangster life</strong> — Live the life: money, power, respect.</li>
+                    <li><strong>Two game modes</strong> — Story and free play for different styles.</li>
+                    <li><strong>Thrilling adventure</strong> — From heist to jail escape to ruling the city.</li>
+                    <li><strong>Lead your crew</strong> — Rule Crime City and run the streets.</li>
+                </ul>
+            </div>
+
+            <div class="cta">
+                <a href="https://apps.apple.com/us/app/crime-city-gangster-life/id6737770558?uo=4" class="app-store-btn" target="_blank" rel="noopener noreferrer">
+                    Download on App Store
+                </a>
+            </div>
+
+            <div class="footer">
+                <p><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; © GP Studio · Crime City Gangster Life</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

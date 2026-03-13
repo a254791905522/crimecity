@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy – Crime City Gangster Life</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-red: #e63946;
+            --gold: #f4a261;
+            --dark-bg: #0d0d0d;
+            --concrete: #1a1a1a;
+            --street: #2d2d2d;
+            --smoke: rgba(255,255,255,0.06);
+        }
+
+        body {
+            font-family: 'Oswald', sans-serif;
+            background: var(--dark-bg);
+            min-height: 100vh;
+            color: #e0e0e0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .city-bg {
+            position: fixed;
+            inset: 0;
+            background: 
+                linear-gradient(180deg, transparent 0%, var(--dark-bg) 40%),
+                repeating-linear-gradient(90deg, transparent 0px, var(--smoke) 1px, transparent 2px),
+                linear-gradient(135deg, #0d0d0d 0%, #1a0a0a 50%, #0d0d0d 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-line {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--neon-red), var(--gold), var(--neon-red), transparent);
+            opacity: 0.7;
+            box-shadow: 0 0 20px var(--neon-red);
+            z-index: 0;
+        }
+
+        .wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 32px 24px 48px;
+        }
+
+        .card {
+            background: linear-gradient(160deg, var(--concrete) 0%, var(--street) 100%);
+            border: 2px solid rgba(230, 57, 70, 0.35);
+            border-radius: 4px;
+            box-shadow: 0 0 40px rgba(230, 57, 70, 0.08), inset 0 1px 0 rgba(255,255,255,0.04);
+            padding: 40px 36px;
+        }
+
+        .header-block {
+            text-align: center;
+            margin-bottom: 36px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(244, 162, 97, 0.2);
+        }
+
+        .header-block .icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .header-block h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            letter-spacing: 0.12em;
+            color: #fff;
+        }
+
+        .header-block h1 span {
+            color: var(--neon-red);
+        }
+
+        .app-label {
+            font-size: 0.95rem;
+            color: var(--gold);
+            letter-spacing: 0.15em;
+            margin-top: 6px;
+        }
+
+        .date-line {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .block {
+            margin-bottom: 28px;
+        }
+
+        .block:last-of-type { margin-bottom: 0; }
+
+        .block-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.35rem;
+            letter-spacing: 0.12em;
+            color: var(--gold);
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .block p {
+            font-size: 1rem;
+            line-height: 1.75;
+            color: #b8b8b8;
+            margin-bottom: 10px;
+        }
+
+        .block p:last-child { margin-bottom: 0; }
+
+        .block strong {
+            color: #e0e0e0;
+        }
+
+        .block ul {
+            margin: 10px 0 0 20px;
+            padding-left: 0;
+            list-style: square;
+        }
+
+        .block li {
+            color: #b8b8b8;
+            line-height: 1.7;
+            margin-bottom: 6px;
+        }
+
+        .no-track-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .no-track-item {
+            background: rgba(230, 57, 70, 0.08);
+            border: 1px solid rgba(230, 57, 70, 0.25);
+            padding: 14px 16px;
+            font-size: 0.95rem;
+            color: #b8b8b8;
+        }
+
+        .contact-box {
+            background: rgba(244, 162, 97, 0.08);
+            border: 1px solid rgba(244, 162, 97, 0.25);
+            padding: 20px 24px;
+            margin-top: 14px;
+        }
+
+        .contact-box p {
+            margin: 4px 0;
+        }
+
+        a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            color: var(--neon-red);
+        }
+
+        .back-wrap {
+            text-align: center;
+            margin-top: 36px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: linear-gradient(180deg, var(--neon-red) 0%, #c1121f 100%);
+            color: #fff;
+            padding: 14px 32px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 0.15em;
+            text-decoration: none;
+            text-transform: uppercase;
+            border: 2px solid rgba(255,255,255,0.2);
+            box-shadow: 0 4px 20px rgba(230, 57, 70, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(230, 57, 70, 0.45);
+        }
+
+        @media (max-width: 600px) {
+            .card { padding: 28px 20px; }
+            .no-track-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="city-bg"></div>
+    <div class="glow-line"></div>
+
+    <div class="wrapper">
+        <div class="card">
+            <div class="header-block">
+                <span class="icon">🔒</span>
+                <h1>Privacy <span>Policy</span></h1>
+                <p class="app-label">Crime City Gangster Life</p>
+                <p class="date-line">Last updated: March 2026</p>
+            </div>
+
+            <div class="block">
+                <h2 class="block-title">Your Data. Your Rules.</h2>
+                <p>Crime City Gangster Life ("the App", "we") is built by GP Studio. This page describes how we handle—or do not handle—your information when you use our game. Using the App means you accept these terms.</p>
+            </div>
+
+            <div class="block">
+                <h2 class="block-title">What We Don't Do</h2>
+                <p>We do not collect, store, or share personally identifiable information. Specifically, we do not gather:</p>
+                <div class="no-track-grid">
+                    <div class="no-track-item">Name, email, phone, address</div>
+                    <div class="no-track-item">Device or advertising IDs</div>
+                    <div class="no-track-item">IP or location data</div>
+                    <div class="no-track-item">Scores or gameplay logs</div>
+                    <div class="no-track-item">Any data that identifies you</div>
+                </div>
+            </div>
+
+            <div class="block">
+                <h2 class="block-title">On-Device Only</h2>
+                <p>Save data (progress, settings, preferences) is stored locally on your device. It is not uploaded to our servers or shared with third parties. You can delete it by uninstalling the App.</p>
+            </div>
+
+            <div class="block">
+                <h2 class="block-title">No Third-Party Tracking</h2>
+                <p>We do not integrate analytics or ad networks that collect your data. Links to external sites (e.g. the App Store) are governed by their own privacy policies, not ours.</p>
+            </div>
+
+            <div class="block">
+                <h2 class="block-title">Kids & Families</h2>
+                <p>The App is rated 4+. We do not knowingly collect personal data from anyone, including children. Our approach is consistent with applicable privacy laws (e.g. COPPA, GDPR where relevant).</p>
+            </div>
+
+            <div class="block">
+                <h2 class="block-title">Changes</h2>
+                <p>We may update this policy from time to time. The "Last updated" date above will change when we do. Check back periodically. Continued use of the App after updates means you accept the revised policy.</p>
+            </div>
+
+            <div class="block">
+                <h2 class="block-title">Reach Out</h2>
+                <p>For questions or requests about this Privacy Policy or Crime City Gangster Life, contact the developer:</p>
+                <div class="contact-box">
+                    <p><strong>Developer:</strong> GP Studio</p>
+                    <p><strong>Privacy / support:</strong> <a href="https://gsstudio4.wordpress.com/" target="_blank" rel="noopener noreferrer">Developer Privacy Policy &amp; Contact</a></p>
+                </div>
+                <p>We aim to respond within a reasonable time.</p>
+            </div>
+
+            <div class="back-wrap">
+                <a href="index.html" class="back-btn">← Back to Game</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
